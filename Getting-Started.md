@@ -44,4 +44,4 @@ Resource Name | Resource Type | Notes
 
 ## Next Steps
 
-Continue to [Deploy Azure Virtual Desktop Landing Zone Accelerator](/deploy-avd-lza.md)
+Continue to [Deploy Azure Virtual Desktop Landing Zone Accelerator](https://github.com/Azure/avdaccelerator/wiki/Deploy-AVD-Landing-Zone-Accelerator)
