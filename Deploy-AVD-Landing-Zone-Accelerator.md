@@ -68,20 +68,22 @@ Greenfield deployment of AVD Landing Zone is suitable if you are looking at bran
 - **Identity** blade
   - **Domain** - Your Active Directory domain like contoso.com
   - **OU path** - If you want the session hosts to be created in a specific OU in AD, enter the OU path in distinguished format like OU=AVD,DC=contoso,DC=com. If left empty the computer accounts for session hosts will be created in the default Computers OU.
-  - **Create OU for FSLogix storage account** - The accelerator will join to your domain the storage account for Azure Files Premium FSLogix user profiles. If left empty the computer account representing the Azure storage account will be created in the default Computers OU.
-  - - **Domain Join credentials** - The credentials to be used for domain join for both session hosts and Azure storage account. See the prerequisites section for further information. 
+  - **Create OU for FSLogix storage account** - The accelerator will join the storage account for Azure Files Premium FSLogix user profiles to your AD DS domain. If left empty the computer account representing the Azure storage account will be created in the default Computers OU.
+  - - **Domain Join credentials** - The credentials to be used for domain join for both session hosts and Azure storage account. See the prerequisites section for further information.
     - **Username**
     - **Password**
-  - **Session host local admin credentials** - Ensure you document these credentials.
+  - **Session host local admin credentials** - Enter the credentials for the local administrator account for the session hosts that will be created. **Make sure you document these credentials**.
     - **Username** -
     - **Password** -
 - **Network connectivity** blade
-  - **Virtual network** -
-  - **VNet address range** -
-  - **VNet DNS servers** -
-  - **Existing hub VNet peering** -
-    - **Virtual Network** -
-    - **VNet Gateway on hub** -
+  - **New** - Select if you want to create a new VNet to be used for session hosts.
+    - **Virtual network** - Enter the IP block in CIDR notation to allocate to the VNet.
+    - **VNet address range** - Enter IP block in CIDR notation for the new subnet.
+    - **VNet DNS servers** - Enter the DNS servers to be set for the VNet. These DNS server should have proper DNS resolution to your AD DS domain and internet.
+  - **Azure Private DNS zone** - Select yes to select an existing private DNS zone for Azure File share and Key vault. Select No if you do not want to use private endpoints.
+  - **Existing hub VNet peering**  
+    - **Virtual Network** - Select the hub VNet where this new VNet will be peered with.
+    - **VNet Gateway on hub** - Select Yes or No if you want to set the use remote gateway option for the VNet peering.
 - **Review + create blade** -
 
 # Next Steps

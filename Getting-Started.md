@@ -10,7 +10,7 @@ Prior to deploying, you need to ensure you have met the following prerequisites:
 - Access to the AVD Azure Subscription(s) with owner permissions.
 - Azure AD Connect is already configured and users are already synchronized from AD DS to Azure AD
 - The account used for the deployment and the Domain Join account cannot have multi-factor authentication (MFA) enabled.
-- The Domain Controllers used for AD join purposes should be standard wriable Domain Controllers, not Read Only Domain Controllers.
+- The Domain Controllers used for AD join purposes should be standard writable Domain Controllers, not Read Only Domain Controllers.
 - You have the appropriate [licenses](https://docs.microsoft.com/azure/virtual-desktop/prerequisites#operating-systems-and-licenses) for proper AVD entitlement.
 - If the new AVD workload will be connected (peered) with a Hub VNet, contributor permissions are required on the referenced Hub VNet.
 - If using existing Virtual Networks, the deployment will fail if Private Endpoint policies are enabled. See the following article on disabling them: [Disable private endpoint network policy](https://docs.microsoft.com/azure/private-link/disable-private-endpoint-network-policy )
