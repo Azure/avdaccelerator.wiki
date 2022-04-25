@@ -6,11 +6,12 @@ This guide is designed to help you get started with deploying AVD using the prov
 
 Prior to deploying, you need to ensure you have met the following prerequisites:
 
-- You have already deployed an ALZ (such as the [Contoso Reference Implementation](https://github.com/Azure/Enterprise-Scale/blob/main/docs/reference/contoso/Readme.md)).
+- You have already deployed an ALZ architecture from a template reference implementation available. See [Deploying Enterprise-Scale Architecture in your own environment](https://github.com/Azure/Enterprise-Scale#deploying-enterprise-scale-architecture-in-your-own-environment).
 - Access to the AVD Azure Subscription(s) with owner permissions.
 - Azure AD Connect is already configured and users are already synchronized from AD DS to Azure AD
 - The account used for the deployment and the Domain Join account cannot have multi-factor authentication (MFA) enabled.
-- You have the appropriate [licenses](https://docs.microsoft.com/azure/virtual-desktop/remote-app-streaming/licensing)
+- The Domain Controllers used for AD join purposes should be standard wriable Domain Controllers, not Read Only Domain Controllers.
+- You have the appropriate [licenses](https://docs.microsoft.com/azure/virtual-desktop/prerequisites#operating-systems-and-licenses) for proper AVD entitlement.
 - If the new AVD workload will be connected (peered) with a Hub VNet, contributor permissions are required on the referenced Hub VNet.
 - If using existing Virtual Networks, the deployment will fail if Private Endpoint policies are enabled. See the following article on disabling them: [Disable private endpoint network policy](https://docs.microsoft.com/azure/private-link/disable-private-endpoint-network-policy )
 
@@ -23,24 +24,65 @@ Prior to deploying, you need to ensure you have met the following prerequisites:
 
 ## What will be deployed
 
-This reference implementation scenario will deploy an AVD workload and necessary components to allow for feature add-ins, connectivity and monitoring as per operational best practices. The intention is to deploy this into the two new subscriptions preferable considered in the AVD landing zone, adhering to the Azure Landing Zone guidance. However, this can also be deployed to existing subscriptions if required.
-Below is a representation of the Azure Resources and Organization that can be deployed with this reference implementation.
+This reference implementation consists of 2 deployments:
 
-![Image coming soon](/image.png "the image")
+1. Deployment for an AVD workload and necessary components to allow for feature add-ins, connectivity and monitoring as per operational best practices and 2nd.
+2. Deployment for AVD shared resources, in specific for AVD images.
 
-The following components will be deployed:
+It is preferable to have a new subscriptions for each deployment respectively, adhering to the Azure Landing Zone guidance. However, they can also be deployed to existing subscriptions and single subscription if required, see [Resource Organization](https://docs.microsoft.com/azure/cloud-adoption-framework/scenarios/wvd/design-area-resource-organization) for further information.
 
-Resource Name | Resource Type | Notes
----------|----------|---------
- rg-{Azure Region}-avd-{Prefix}-network | Resource Group |
- nsg-{Azure Region}-avd-{Prefix} | Network Security Group |
- rt-{Azure Region}-avd-{Prefix}- | Route Table |
- vnet-{Azure Region}-avd-{Prefix} | Virtual Network |
- rg-{AzureRegion}-avd-{Prefix}-pool-compute | Resource Group |
- rg-{AzureRegion}-avd-{Prefix}-service-objects | Resource Group |
- rg-{AzureRegion}-avd-{Prefix}-pool-compute-storage | Resource Group |
+Below is a representation of the Azure resources and organization that can will be created with this reference implementation.
 
-:page_with_curl: **Note:** The deployment will ask for a "Prefix" which will be included in all the deployed resources. The naming of resources is hard coded in the templates; however, this can be modified as required prior to deployment.
+For the AVD shared resources deployment
+
+![Image coming soon](/image1.png "the image")
+
+For the AVD base deployment
+
+![Image coming soon](/image2.png "the image")
+
+The following table lists the Azure resources that can be deployed. Depending on selections some resources will be optional.
+
+:page_with_curl: **Note:** The deployments will ask for a "Prefix" which will be included in all the deployed resources. The naming of resources is hard coded in the templates; however, this can be modified as required prior to deployment.
+
+For the AVD shared resources deployment
+
+Resource Name | Resource Type | Optional | Notes
+---------|----------|---------|----------|
+ rg-{Azure Region}-avd-shared-resources | Resource Group | Yes |  
+ avdgallery-{Azure Region} | Azure compute gallery | Yes
+ avdimagedefinition_{Image name}| Image Template | Yes
+ avd-{unique-string}-shared| Key vault | Yes
+ avd-uai-aib | Managed Identity | Yes
+ avd-uai-deployScript | Managed Identity | Yes
+ avd{unique string}shared | Storage account | Yes
+ avdimagedefinition{?} | VM image definition | Yes
+
+For the AVD base deployment
+
+Resource Name | Resource Type | Optional | Notes
+---------|----------|---------|----------|
+ rg-{Azure Region}-avd-{Prefix}-network | Resource Group | Yes
+ avdnsg-{Azure Region}-avd-{Prefix} | Network Security Group | Yes
+ avdrt-{Azure Region}-avd-{Prefix}- | Route Table | Yes
+ avdvnet-{Azure Region}-avd-{Prefix} | Virtual Network | Yes
+ rg-{AzureRegion}-avd-{Prefix}-service-objects | Resource Group | No
+ avdhp-{Prefix} | Host pool | No
+ avddag-{Prefix} | Application group | No
+ avdraag-{Prefix} | Application group | Yes
+ avdkv-{uniquestring}-{Prefix} | Key vault | No
+ avduai-fslogix | Managed identity | No
+ avdpe-{uniquestring}-{Prefix}-vault | Private endpoint | Yes
+ avd-{uniquestring}-{Prefix}-vault.nic.{uniquestring} | Regular Network Interface | Yes
+ rg-{AzureRegion}-avd-{Prefix}-pool-compute | Resource Group | No
+ avdas-{Prefix} | Availability set | No
+ avdsh-{Prefix}-disk-os-{nn} | Disk | No
+ avdsh-{Prefix}-nic-{nn} | Regular Network Interface | No
+ avdsh-{Prefix}-{nn} | Disk | No
+ rg-{AzureRegion}-avd-{Prefix}-pool-compute-storage | Resource Group | No
+ avdfslogix{unique string} | Storage account | No
+ avdfslogix{unique string}-file | Private endpoint | No
+ avdfslogix{unique string}-file-nic.{unique string} | Private endpoint | No
 
 ## Next Steps
 

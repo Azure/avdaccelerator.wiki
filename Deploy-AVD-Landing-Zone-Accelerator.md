@@ -18,64 +18,71 @@ In the Brownfield scenario, the automation framework will deploy the solution us
 
 ## Deployment Flow
 
-The deployment flow has three steps:
+The deployment flow has two steps:
 
-1. AVD shared services including image builder, images, managed identity, compute gallery
-2. AVD workload including compute (session hosts), service objects. Session hosts will be joined to a specified AD DS, host pool, and workspace.
-3. Connectivity for the AVD session hosts including NSG, ASG, network
+1. AVD shared resources including image builder, images, managed identity, compute gallery
+2. AVD workload including compute (session hosts), service objects. Session hosts will be joined to a specified AD DS, host pool, and workspace and connectivity for the AVD session hosts including NSG, ASG, network
+
+<!-- The below section appears to be redundant from the getting started. Xavier
 
 ## Single or Multiple subscriptions deployment
 
 It recommended to deploy in two subscriptions for scalability and separation of resources due to the purpose and lifecycle of the related Azure resources, however the use of a single subscription is also accepted:
 
 1.A subscription for the AVD Landing zone workload specific resources (VMs, AVD Service objects, etc.) as these resources represent the actual AVD resources that are deployed.
-2.AVD Shared Services Landing Zone for shared platform resources (compute gallery, key vaults, storage, etc.) as these are resources used to deploy the actual AVD workload.
+2.AVD Shared Resources Landing Zone for shared platform resources (compute gallery, key vaults, storage, etc.) as these are resources used to deploy the actual AVD workload.
 
+-->
 ## AVD Landing Zone: Greenfield Deployment
 
-Greenfield deployment of AVD Landing Zone is suitable for those customers who are looking at brand new installation. By using this reference implementation, these customers can deploy AVD using suggested configuration from Microsoft. Customers can add new configuration or modify deployed configuration to meet their very specific requirement.
+Greenfield deployment of AVD Landing Zone is suitable if you are looking at brand new installation. By using this reference implementation, you can deploy AVD using a suggested configuration from Microsoft. You can add new configuration or modify deployed configuration to meet their very specific requirement.
 
 # AVD landing zone deployment walk through
 
-- Azure core setup blade
-  - Subscription - allows you to select a subscription in which the accelerator is going to deploy the resources.
-  - Region – Desired Azure Region to be used for the deployment
-  - Deployment prefix – A prefix of maximum 4 characters that will be appended to the names of Resource Groups and Azure Resources within the Resource Groups.
-- Management plane blade
-  - Deployment location:
-  - Host pool settings:
-  - Load balancing method:
-  - Max sessions:
-  - Create remote app group:
-  - Start VM on connect:
-  - AVD enterprise application ObjectID:
-- Session hosts blade
-  - Deploy sessions hosts:
-  - Use availability zones:
-  - Azure Files share SKU:
-  - FSLogix file share size
-  - VM size:
-  - VM count:
-  - OS disk type:
-  - OS image source:
-  - OS version:
-- Identity blade
-  - Domain:
-  - OU path:
-  - Domain Join credentials
-    - Username:
-    - Password:
-  - Session host local admin credentials
-    - Username:
-    - Password:
-- Network connectivity blade
-  - Virtual network:
-  - VNet address range:
-  - VNet DNS servers:
-  - Existing hub VNet peering
-    - Virtual Network:
-    - VNet Gateway on hub:
-- Review + create blade
+- **Azure core setup** blade
+  - **Subscription** - The subscription where the accelerator is going to deploy the resources.
+  - **Region** – The desired Azure Region to be used for the deployment
+  - **Deployment prefix** – A prefix of maximum 4 characters that will be appended to the names of Resource Groups and Azure resources within the Resource Groups.
+- **Management plane** blade
+  - **Deployment location** - The Azure Region where management plane resources (workspace, host pool, application groups) will be deployed, this resources are not available in all locations but are globally replicated and they can share the same location as the session hosts or not.
+  - **Host pool type** - This option determines if a personal (aka single session) or pool (aka multi-session ) host pool will be configured.
+  - When Pool is selected:
+    - **Load balancing method** - Choose either breadth-first or depth-first, based on your usage pattern. Learn more about what each of these options means at [Host pool load-balancing methods](https://docs.microsoft.com/azure/virtual-desktop/host-pool-load-balancing).
+    - **Max sessions** - Enter the maximum number of users you want load-balanced to a single session host.
+    - **Create remote app group** - Choose if you want to create a RemoteApp application group or not. A Desktop application group will be created by default.
+  - When Personal is selected:
+    - **Machine assignment** - Select either Automatic or Direct.
+  - **Start VM on connect** - Choose if you want the host pool to be configured to allow users starting session hosts on demand.
+  - **AVD enterprise application ObjectID** - Enter the AVD enterprise application ObjectID from your Azure AD tenant.
+- **Session hosts** blade
+  - **Deploy sessions hosts** - You can choose to not deploy session hosts just the AVD service objects.
+  - **Use availability zones** - If you select no an Availability set will be created instead and session hosts will be created in the availability set.
+  - **Azure Files share SKU** - Select the desired SKU based on the availability required.
+  - **FSLogix file share size** Choose the desired size in 100GB increments. Minimum size is 100GB.
+  - **VM size** -  Select the SKU size for the session hosts
+  - **VM count** - Select the number of session hosts to deploy
+  - **OS disk type** - Select the OS Disk SKU type. Premium is recommended.
+  - **End to end encryption** - If you want data stored on the session host  encrypted at rest and flow encrypted to the Storage service.
+  - **OS image source** - Select a marketplace image or from the Azure Compute Gallery.
+  - **OS version or image** - Choose the OS version or desired image from the Azure compute gallery
+- **Identity** blade
+  - **Domain** - Your Active Directory domain like contoso.com
+  - **OU path** - If you want the session hosts to be created in a specific OU in AD, enter the OU path in distinguished format like OU=AVD,DC=contoso,DC=com. If left empty the computer accounts for session hosts will be created in the default Computers OU.
+  - **Create OU for FSLogix storage account** - The accelerator will join to your domain the storage account for Azure Files Premium FSLogix user profiles. If left empty the computer account representing the Azure storage account will be created in the default Computers OU.
+  - - **Domain Join credentials** - The credentials to be used for domain join for both session hosts and Azure storage account. See the prerequisites section for further information. 
+    - **Username**
+    - **Password**
+  - **Session host local admin credentials** - Ensure you document these credentials.
+    - **Username** -
+    - **Password** -
+- **Network connectivity** blade
+  - **Virtual network** -
+  - **VNet address range** -
+  - **VNet DNS servers** -
+  - **Existing hub VNet peering** -
+    - **Virtual Network** -
+    - **VNet Gateway on hub** -
+- **Review + create blade** -
 
 # Next Steps
 
