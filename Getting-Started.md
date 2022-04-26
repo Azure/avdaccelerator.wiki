@@ -35,11 +35,11 @@ Below is a representation of the Azure resources and organization that can will 
 
 For the AVD shared resources deployment
 
-![Image coming soon](/image1.png "the image")
+![AVD Shared Resources Subscription](./media/avd-shared-resources.png "AVD Shared resources deployment")
 
 For the AVD base deployment
 
-![Image coming soon](/image2.png "the image")
+![AVD Shared Resources Subscription](./media/avd-base.png "AVD base deployment")
 
 The following table lists the Azure resources that can be deployed. Depending on selections some resources will be optional.
 
