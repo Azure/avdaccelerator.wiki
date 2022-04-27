@@ -2,6 +2,8 @@
 
 This guide is designed to help you get started with deploying AVD using the provided Bicep template(s) within this repository. Before you deploy, it is recommended to review the template(s) to understand the resources that will be deployed and the associated costs.
 
+This accelerator is to be used as starter kit and you can expand its functionality by developing your own deployments. It is meant for creating a new AVD workload, so it cannot be used to maintain, modify or add resources to an existing or already deployed AVD workload from this accelerator. You can however, destroy the existing workload and use this accelerator to create a new AVD workloads.
+
 ## Prerequisites
 
 Prior to deploying, you need to ensure you have met the following prerequisites:
@@ -26,8 +28,8 @@ Prior to deploying, you need to ensure you have met the following prerequisites:
 
 This reference implementation consists of 2 deployments:
 
-1. Deployment for an AVD workload and necessary components to allow for feature add-ins, connectivity and monitoring as per operational best practices and 2nd.
-2. Deployment for AVD shared resources, in specific for AVD images.
+1. **AVD shared resources**. Creates a new image from the Azure marketplace in an Azure compute gallery, optimized, patched and ready to be used. This deployment is optional and you can customize to extend functionality, like adding additional scripts to further customize your images.
+2. **AVD baseline**. AVD workload and necessary resources to allow for feature add-ins, connectivity and monitoring as per operational best practices.
 
 It is preferable to have a new subscriptions for each deployment respectively, adhering to the Azure Landing Zone guidance. However, they can also be deployed to existing subscriptions and single subscription if required, see [Resource Organization](https://docs.microsoft.com/azure/cloud-adoption-framework/scenarios/wvd/design-area-resource-organization) for further information.
 
