@@ -90,6 +90,7 @@ Greenfield deployment of AVD Landing Zone is suitable if you are looking at bran
 
 You should assign specific roles, including AVD-specific roles based on your organization’s policies.
 Preferably enable NSG Flow logs, unless it is not required.
+After successful deployment, you can remove the temporary virtual machine (tempstgvm) and associated disk and network interface that was used to provision the storage account for FSLogix purposes.
 
 # Known Issues
 
