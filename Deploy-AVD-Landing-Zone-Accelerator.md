@@ -37,14 +37,14 @@ It recommended to deploy in two subscriptions for scalability and separation of 
 
 Greenfield deployment of AVD Landing Zone is suitable if you are looking at brand new installation. By using this reference implementation, you can deploy AVD using a suggested configuration from Microsoft. You can add new configuration or modify deployed configuration to meet their very specific requirement.
 
-# AVD landing zone deployment walk through
+# AVD accelerator baseline deployment walk through
 
 - **Azure core setup** blade
   - **Subscription** - The subscription where the accelerator is going to deploy the resources.
   - **Region** – The desired Azure Region to be used for the deployment
   - **Deployment prefix** – A prefix of maximum 4 characters that will be appended to the names of Resource Groups and Azure resources within the Resource Groups.
 - **Management plane** blade
-  - **Deployment location** - The Azure Region where management plane resources (workspace, host pool, application groups) will be deployed, this resources are not available in all locations but are globally replicated and they can share the same location as the session hosts or not.
+  - **Deployment location** - The Azure Region where management plane resources (workspace, host pool, application groups) will be deployed. These resources are not available in all locations but are globally replicated and they can share the same location as the session hosts or not.
   - **Host pool type** - This option determines if a personal (aka single session) or pool (aka multi-session ) host pool will be configured.
   - When Pool is selected:
     - **Load balancing method** - Choose either breadth-first or depth-first, based on your usage pattern. Learn more about what each of these options means at [Host pool load-balancing methods](https://docs.microsoft.com/azure/virtual-desktop/host-pool-load-balancing).
@@ -84,8 +84,23 @@ Greenfield deployment of AVD Landing Zone is suitable if you are looking at bran
   - **Existing hub VNet peering**  
     - **Virtual Network** - Select the hub VNet where this new VNet will be peered with.
     - **VNet Gateway on hub** - Select Yes or No if you want to set the use remote gateway option for the VNet peering.
-- **Review + create blade** -
+- **Resource naming** blade
+  - **Custom Resource Naming** - When set 'Yes', the information provided will be used to name resources. When set to 'No' deployment will use the AVD accelerator naming standard.  
+- **Resource tagging** blade
+  - **Custom Resource tagging** - When set 'Yes', the information provided will be used to create tags on resources and resource groups.  
+- **Review + create** blade
 
+
+# AVD accelerator custom image build deployment walk through
+
+- **Azure core setup** blade
+  - **Subscription** - The subscription where the accelerator is going to deploy the resources.
+  - **Region** – The desired Azure Region to be used for the deployment
+  - **Deployment prefix** – A prefix of maximum 4 characters that will be appended to the names of Resource Groups and Azure resources within the Resource Groups.
+- **Image Management** blade
+- **Image Azure Image Builder (AIB)** blade
+- **Resource naming** blade
+- **Resource tagging** blade
 # Next Steps
 
 You should assign specific roles, including AVD-specific roles based on your organization’s policies.
